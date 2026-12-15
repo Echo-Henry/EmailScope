@@ -1,0 +1,7 @@
+domain,status,reason,acceptAll,provider,verified_email,verify_status,is_catch_all,mx_records
+alex.turner@acme-logistics.com,deliverable,accepted_email,no,mx1.acme-logistics.com,alex.turner@acme-logistics.com,safe,FALSE,mx1.acme-logistics.com.
+li.chen@acme-tech.com,deliverable,accepted_email,no,mx1.acme-tech.com,li.chen@acme-tech.com,safe,FALSE,mx1.acme-tech.com.
+sales@acme-bank.com,risky,low_deliverability,yes,mx.acme-bank.com,sales@acme-bank.com,catch_all_risky,TRUE,mx.acme-bank.com.
+info@acme-industrial.de,deliverable,accepted_email,no,mx1.acme-industrial.de,info@acme-industrial.de,safe,FALSE,mx1.acme-industrial.de.
+wang.lei@acme-materials.com,risky,low_deliverability,yes,mx.acme-materials.com,wang.lei@acme-materials.com,catch_all_risky,TRUE,mx.acme-materials.com.
+olga.petrova@acme-chemical.de,deliverable,accepted_email,no,mx1.acme-chemical.de,olga.petrova@acme-chemical.de,safe,FALSE,mx1.acme-chemical.de.

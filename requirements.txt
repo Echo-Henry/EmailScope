@@ -1,0 +1,17 @@
+# Web 框架
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+python-multipart>=0.0.9        # FastAPI 表单/文件上传依赖
+
+# HTTP 客户端（探测引擎调用 + 域名联网检索）
+httpx>=0.26,<1.0
+
+# PostgreSQL 驱动（psycopg3 为主，mode3 兼容 psycopg2）
+psycopg[binary]>=3.1,<4.0
+psycopg2-binary>=2.9,<3.0
+
+# 域名解析（MX 可达性判定）
+dnspython>=2.4,<3.0
+
+# Excel 解析（样本库导入 .xlsx）
+openpyxl>=3.1,<4.0

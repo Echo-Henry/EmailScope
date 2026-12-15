@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: emailscope-db
+    environment:
+      POSTGRES_USER: verifier
+      POSTGRES_PASSWORD: verifier
+      POSTGRES_DB: email_cache
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U verifier -d email_cache"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    container_name: emailscope-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://verifier:verifier@db:5432/email_cache
+      # 团队访问口令；留空表示免密（仅建议内网使用）
+      ACCESS_TOKEN: ""
+      # 管理员口令；留空 = 敏感写接口直接拒绝（fail-closed）
+      ADMIN_PASSWORD: ""
+      DB_ADMIN_PASSWORD: ""
+      # 外部 SMTP 探测引擎（Reacher），未部署时核验接口返回 error_*，其余功能可用
+      REACHER_URL: http://host.docker.internal:8080/v0/check_email
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./results:/app/results
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  pgdata:

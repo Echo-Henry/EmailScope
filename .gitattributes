@@ -1,0 +1,7 @@
+# 统一换行符：仓库内保持 LF，Windows 检出时由 Git 自动转换
+* text=auto eol=lf
+
+# 二进制文件不做换行符转换
+*.png binary
+*.jpg binary
+*.ico binary
